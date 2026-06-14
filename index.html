@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <!-- وسم الحماية -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline';">
+    
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>صيدلية علي المسعودي</title>
+    <style>
+        /* إعدادات وتأثيرات الصفحة الأساسية */
+        :root {
+            --primary-color: #3b82f6; 
+            --glow-color: rgba(59, 130, 246, 0.4); 
+            --dark-bg: #0f172a; 
+            --body-bg: #f8fafc; 
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--body-bg);
+            color: #1e293b;
+            user-select: none; /* حماية المحتوى */
+            overflow-x: hidden; /* لمنع ظهور شريط التمرير الأفقي بسبب الساكورا */
+        }
+
+        /* 🌸 تأثير أوراق الساكورا 🌸 */
+        #sakura-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 9999;
+        }
+
+        .sakura-petal {
+            position: absolute;
+            top: -10px;
+            background: linear-gradient(135deg, #ffb7c5, #ff9aae);
+            border-radius: 15px 0 15px 0;
+            box-shadow: 0 0 5px rgba(255, 183, 197, 0.5);
+            animation: fall linear forwards;
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(-10px) rotate(0deg) translateX(0); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(110vh) rotate(360deg) translateX(50px); opacity: 0; }
+        }
+
+        /* تصميم الرأس (الهيدر) */
+        header {
+            background: linear-gradient(135deg, var(--dark-bg), #1e293b);
+            color: white;
+            padding: 22px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+            border-bottom: 2px solid rgba(255, 255, 255, 0.05);
+            position: relative;
+            z-index: 10;
+        }
+
+        /* أنيميشن الإنارة لاسم علي المسعودي */
+        @keyframes nameGlow {
+            0% { text-shadow: 0 0 8px rgba(59, 130, 246, 0.4), 0 0 15px rgba(59, 130, 246, 0.2); }
+            50% { text-shadow: 0 0 18px rgba(59, 130, 246, 0.8), 0 0 30px rgba(59, 130, 246, 0.5); color: #eff6ff; }
+            100% { text-shadow: 0 0 8px rgba(59, 130, 246, 0.4), 0 0 15px rgba(59, 130, 246, 0.2); }
+        }
+
+        .logo {
+            font-size: 1.8em;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            animation: nameGlow 3s infinite ease-in-out; 
+        }
+
+        .phone {
+            font-size: 1.2em;
+            direction: ltr;
+            background: rgba(255, 255, 255, 0.07);
+            padding: 10px 20px;
+            border-radius: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(5px);
+            transition: all 0.3s ease;
+        }
+
+        .phone:hover {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 15px var(--glow-color);
+            background: rgba(255, 255, 255, 0.12);
+        }
+
+        /* قسم الترحيب */
+        .hero {
+            text-align: center;
+            padding: 80px 20px;
+            background: radial-gradient(circle at top, #eff6ff 0%, var(--body-bg) 80%);
+            animation: fadeIn 1.2s ease-out;
+            position: relative;
+            z-index: 5;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero h1 {
+            color: #1e3a8a;
+            font-size: 2.8em;
+            margin-bottom: 15px;
+            font-weight: 800;
+        }
+
+        .hero p {
+            font-size: 1.2em;
+            color: #64748b;
+            max-width: 650px;
+            margin: 0 auto;
+            line-height: 1.8;
+        }
+
+        /* شبكة المنتجات */
+        .products {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+            padding: 20px 50px 80px 50px;
+            max-width: 1300px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 5;
+        }
+
+        /* كرت الدواء */
+        .card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 25px;
+            text-align: center;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 10px 20px -5px rgba(0, 0, 0, 0.05);
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .card:hover {
+            transform: translateY(-8px) scale(1.02);
+            border-color: var(--primary-color);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.08), 0 0 20px var(--glow-color);
+            z-index: 2;
+        }
+
+        .status-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background-color: #f0fdf4;
+            color: #16a34a;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.75em;
+            font-weight: 700;
+            box-shadow: 0 2px 5px rgba(22, 163, 74, 0.1);
+        }
+
+        .card h3 {
+            color: #1e3a8a;
+            margin: 25px 0 10px 0;
+            font-size: 1.3em;
+            font-weight: 800;
+        }
+
+        .card p {
+            color: #475569;
+            font-size: 0.9em;
+            line-height: 1.7;
+            margin-bottom: 20px;
+            flex-grow: 1; /* لتوزيع المساحة بشكل متساوي في الجوال */
+        }
+
+        .price {
+            display: inline-block;
+            font-weight: 800;
+            color: #2563eb;
+            background-color: #eff6ff;
+            padding: 10px 20px;
+            border-radius: 12px;
+            font-size: 1.1em;
+            transition: all 0.3s ease;
+        }
+
+        .card:hover .price {
+            background-color: var(--primary-color);
+            color: white;
+            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.4);
+            transform: scale(1.05);
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            background-color: var(--dark-bg);
+            color: #94a3b8;
+            font-size: 0.95em;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* ✨ تحسينات الجوال (Responsive Design) ✨ */
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column; /* ترتيب العناصر فوق بعض */
+                padding: 20px;
+                gap: 15px;
+                text-align: center;
+            }
+            .logo { font-size: 1.6em; }
+            .hero { padding: 50px 15px; }
+            .hero h1 { font-size: 2em; }
+            .hero p { font-size: 1em; }
+            
+            /* تعديل شبكة الأدوية لتناسب شاشة الجوال بشكل عرضي وجميل */
+            .products {
+                grid-template-columns: 1fr; /* كرت واحد كبير وواضح لكل سطر في الجوال */
+                padding: 15px 20px 50px 20px;
+                gap: 20px;
+            }
+            .card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- حاوية الساكورا (الأنيميشن) -->
+    <div id="sakura-container"></div>
+
+    <header>
+        <div class="logo">صيدلية علي المسعودي</div>
+        <div class="phone">📞 07874999332</div>
+    </header>
+
+    <section class="hero">
+        <h1>صيدليتك، أقرب إليك</h1>
+        <p>نعتني بصحتك وصحة عائلتك من خلال توفير تشكيلة واسعة من الأدوية والمكملات بأسعار تنافسية وجودة موثوقة.</p>
+    </section>
+
+    <!-- قائمة الأدوية (تمت إضافة الكثير من الأدوية) -->
+    <section class="products">
+        
+        <div class="card">
+            <span class="status-badge">متوفر</span>
+            <h3>باراسيتامول 500 مجم</h3>
+            <p>مسكن آمن وفعال للآلام وخافض للحرارة، يستعمل لتخفيف أعراض الصداع والآلام الخفيفة.</p>
+            <span class="price">٢,٢٥٠ دينار</span>
+        </div>
+
+        <div class="card">
+            <span class="status-badge">متوفر</span>
+            <h3>بانادول إكسترا</h3>
+            <p>تركيبة قوية من الباراسيتامول والكافيين لآلام الرأس الشديدة والآلام العضلية والمفاصل.</p>
+            <span class="price">٣,٥٠٠ دينار</span>
+        </div>
+
+        <div class="card">
+            <span class="status-badge">متوفر</span>
+            <h3>فيتامين سي 1000 مجم</h3>
+            <p>أقراص فوارة متميزة لتعزيز الجهاز المناعي وحماية الجسم ومقاومة نزلات البرد.</p>
+            <span class="price">٤,٥٠٠ دينار</span>
+        </div>
+
+        <div class="card">
+            <span class="status-badge">متوفر</span>
+            <h3>أوجمنتين 1 جم</h3>
+            <p>مضاد حيوي قوي وواسع المجال لمعالجة الالتهابات البكتيرية الشديدة (يصرف بوصفة).</p>
+            <span class="price">١٢,٠٠٠ دينار</span>
+        </div>
+
+        <div class="card">
+            <span class="status-badge">متوفر</span>
+            <h3>بروفين 400 مجم</h3>
+            <p>مضاد للالتهابات ومسكن قوي لآلام الأسنان والمفاصل المختلفة بفعالية عالية.</p>
+            <span class="price">٣,٠٠٠ دينار</span>
+        </div>
+
+        <div class="card">
+            <span class="status-badge">متوفر</span>
+            <h3>فولتارين جل (مرهم)</h3>
+            <p>جل موضعي سريع الامتصاص لتخفيف آلام وتورم المفاصل والعضلات والكدمات.</p>
+            <span class="price">٤,٧٥٠ دينار</span>
+        </div>
+
+        <div class="card">
+            <span class="status-badge">متوفر</span>
+            <h3>شراب عشبي للسعال</h3>
+            <p>مستخلص طبيعي مهدئ وموسع للشعب الهوائية، طارد للبلغم ومناسب جداً لتخفيف السعال.</p>
+            <span class="price">٥,٢٥٠ دينار</span>
+        </div>
+
+        <div class="card">
+            <span class="status-badge">متوفر</span>
+            <h3>بسكوبان 10 مجم</h3>
+            <p>أقراص فعالة جداً في علاج المغص والتقلصات المعوية وآلام القولون المزعجة.</p>
+            <span class="price">٣,٢٥٠ دينار</span>
+        </div>
+
+        <div class="card">
+            <span class="status-badge">متوفر</span>
+            <h3>أوميبرازول 20 مجم</h3>
+            <p>كبسولات فعالة لحماية المعدة وعلاج الحموضة والارتجاع المريئي وتقليل إفراز الأحماض.</p>
+            <span class="price">٤,٠٠٠ دينار</span>
+        </div>
+
+        <div class="card">
+            <span class="status-badge">متوفر</span>
+            <h3>سيتريزين 10 مجم</h3>
+            <p>أقراص مضادة للحساسية والرشح والعطس، توفر راحة ممتدة طوال اليوم.</p>
+            <span class="price">٢,٥٠٠ دينار</span>
+        </div>
+
+        <div class="card">
+            <span class="status-badge">متوفر</span>
+            <h3>فيتامين د3 5000 وحدة</h3>
+            <p>مكمل غذائي ممتاز لتعزيز صحة العظام والأسنان، ويساعد على رفع كفاءة الجهاز المناعي.</p>
+            <span class="price">٦,٥٠٠ دينار</span>
+        </div>
+
+        <div class="card">
+            <span class="status-badge">متوفر</span>
+            <h3>مالوكس بلس (شراب)</h3>
+            <p>شراب سريع المفعول لعلاج حرقة المعدة وعسر الهضم وحموضة المعدة الزائدة.</p>
+            <span class="price">٥,٥٠٠ دينار</span>
+        </div>
+
+        <div class="card">
+            <span class="status-badge">متوفر</span>
+            <h3>نيوروبيون (فيتامين ب)</h3>
+            <p>مجموعة فيتامينات B المركبة لدعم صحة الأعصاب وتقليل الإرهاق وتنشيط الدورة الدموية.</p>
+            <span class="price">٤,٢٥٠ دينار</span>
+        </div>
+
+        <div class="card">
+            <span class="status-badge">متوفر</span>
+            <h3>أسبرين بروتكت 100 مجم</h3>
+            <p>يساعد في الحفاظ على سيولة الدم والوقاية من الجلطات ودعم صحة القلب والأوعية.</p>
+            <span class="price">٣,٧٥٠ دينار</span>
+        </div>
+
+    </section>
+
+    <footer>
+        <p>&copy; 2026 صيدلية علي المسعودي. جميع الحقوق محفوظة.</p>
+    </footer>
+
+    <!-- سكربت الساكورا والحماية -->
+    <script>
+        // 🌸 دالة إنشاء أوراق الساكورا المتساقطة
+        function createSakura() {
+            const container = document.getElementById('sakura-container');
+            const petal = document.createElement('div');
+            petal.classList.add('sakura-petal');
+            
+            // خصائص عشوائية لكل ورقة (الحجم، الشفافية، الموقع، وسرعة السقوط)
+            const size = Math.random() * 10 + 10; // من 10 إلى 20 بكسل
+            petal.style.width = `${size}px`;
+            petal.style.height = `${size * 0.6}px`;
+            petal.style.left = `${Math.random() * 100}vw`;
+            petal.style.opacity = Math.random() * 0.5 + 0.3; // شفافية متفاوتة
+            petal.style.animationDuration = `${Math.random() * 4 + 5}s`; // من 5 إلى 9 ثواني
+            
+            container.appendChild(petal);
+            
+            // إزالة الورقة بعد انتهاء حركتها لتخفيف الحمل على المتصفح
+            setTimeout(() => {
+                petal.remove();
+            }, 9000);
+        }
+
+        // إنشاء ورقة ساكورا كل 400 جزء من الثانية
+        setInterval(createSakura, 400);
+
+        // 🛡️ برمجية الحماية والأمان 🛡️
+        document.addEventListener('contextmenu', e => e.preventDefault());
+        document.addEventListener('keydown', e => {
+            if (e.keyCode === 123 || 
+               (e.ctrlKey && e.shiftKey && (e.keyCode === 73 || e.keyCode === 74)) || 
+               (e.ctrlKey && e.keyCode === 85)) {
+                e.preventDefault();
+                return false;
+            }
+        });
+    </script>
+</body>
+</html>
